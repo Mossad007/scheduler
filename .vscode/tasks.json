@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Django on port 5500",
+      "type": "shell",
+      "command": "python",
+      "args": ["manage.py", "runserver", "127.0.0.1:5500"],
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

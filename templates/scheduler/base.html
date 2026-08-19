@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Premier Real Estate · Schedule{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=20260818-premier">
+</head>
+<body>
+  <header class="premier-header">
+    <nav class="premier-nav" aria-label="Main navigation">
+      <a class="premier-brand" href="{% url 'dashboard' %}"><span class="premier-brand-mark">✿</span><span>Premier <strong>Real Estate</strong></span></a>
+      <button class="premier-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-premier-menu>☰</button>
+      <div class="premier-links" data-premier-links>
+        <a class="{% if active_page == 'overview' %}active{% endif %}" href="{% url 'dashboard' %}">Overview</a>
+        <a class="{% if active_page == 'appointments' %}active{% endif %}" href="{% url 'appointments' %}">Appointments{% if pending_count %}<span>{{ pending_count }}</span>{% endif %}</a>
+        <a href="{% url 'dashboard' %}#properties">Properties</a>
+        <a href="{% url 'dashboard' %}#team">Team</a>
+      </div>
+      <div class="premier-actions">{% if user.is_authenticated %}<a href="{% url 'appointments' %}" class="premier-outline-button">View schedule</a><div class="premier-avatar">{{ user.first_name|first|default:user.username|first|upper }}</div><a class="logout-link" href="{% url 'logout' %}">Log out</a>{% else %}<a href="{% url 'login' %}" class="premier-outline-button">Sign in</a>{% endif %}</div>
+    </nav>
+  </header>
+  <main class="premier-main" id="main-content">
+    {% if messages %}<div class="message-stack">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    <div class="page-context"><a href="{% url 'dashboard' %}">Premier Real Estate</a><b>/</b><strong>{% block breadcrumb %}Overview{% endblock %}</strong></div>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="premier-footer"><span>© 2026 Premier Real Estate</span><span>Making every move feel like home.</span>
+  </footer>
+  <div class="premier-menu-backdrop" data-premier-backdrop></div>
+  <script src="{% static 'js/app.js' %}?v=20260818-auth"></script>
+</body>
+</html>

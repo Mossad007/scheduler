@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if mode == 'register' %}Create account{% else %}Sign in{% endif %} · Premier Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=20260818-premier">
+</head>
+<body class="auth-page">
+  <header class="premier-header"><nav class="premier-nav"><a class="premier-brand" href="{% url 'dashboard' %}"><span class="premier-brand-mark">✿</span><span>Premier <strong>Real Estate</strong></span></a><a class="auth-return" href="{% url 'dashboard' %}">Back to scheduling <span>→</span></a></nav></header>
+  <main class="auth-layout"><section class="auth-intro"><p class="eyebrow">Premier Real Estate</p><h1>{% if mode == 'register' %}Your next move starts here.{% else %}Welcome back to your schedule.{% endif %}</h1><p>{% if mode == 'register' %}Create an account to book viewings, save your details, and keep every property visit in one place.{% else %}Sign in to book property viewings and keep your appointments moving smoothly.{% endif %}</p><div class="auth-feature"><span>✦</span><div><strong>One account. Every viewing.</strong><small>Your contact information is saved securely for faster booking.</small></div></div></section>
+    <section class="auth-card"><div class="auth-card-heading"><p class="eyebrow">{% if mode == 'register' %}Get started{% else %}Client portal{% endif %}</p><h2>{% if mode == 'register' %}Create your account{% else %}Sign in{% endif %}</h2><p>{% if mode == 'register' %}It only takes a minute to get set up.{% else %}Use your Premier Real Estate account details.{% endif %}</p></div>
+      {% if messages %}<div class="auth-messages">{% for message in messages %}<div class="message error">{{ message }}</div>{% endfor %}</div>{% endif %}
+      <form method="post" class="auth-form">{% csrf_token %}{% if mode == 'register' %}<div class="auth-form-row"><label>First name<input name="first_name" autocomplete="given-name" required></label><label>Last name<input name="last_name" autocomplete="family-name"></label></div><label>Email address<input type="email" name="email" autocomplete="email" required></label>{% endif %}<label>Username<input name="username" autocomplete="username" required></label><label>Password<input type="password" name="password" autocomplete="{% if mode == 'register' %}new-password{% else %}current-password{% endif %}" required></label>{% if mode == 'register' %}<label>Confirm password<input type="password" name="confirmation" autocomplete="new-password" required></label>{% endif %}<button class="primary-button auth-submit" type="submit">{% if mode == 'register' %}Create account{% else %}Sign in{% endif %} <span>→</span></button></form>
+      <p class="auth-switch">{% if mode == 'register' %}Already have an account? <a href="{% url 'login' %}">Sign in</a>{% else %}New to Premier? <a href="{% url 'register' %}">Create an account</a>{% endif %}</p>
+    </section></main>
+  <footer class="premier-footer"><span>© 2026 Premier Real Estate</span><span>Making every move feel like home.</span></footer>
+</body>
+</html>
